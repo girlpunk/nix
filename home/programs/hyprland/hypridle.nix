@@ -58,12 +58,12 @@
     ${pulse} || exit 1
 
     # Turn off monitor
-    ${lib.getExe' pkgs.hyprland "hyprctl"} dispatch dpms off
+    ${lib.getExe' pkgs.hyprland "hyprctl"} "dispatch" "dpms off"
   '';
 
   outputs_on = pkgs.writeShellScript "outputs_on.sh" ''
     # Turn on monitor
-    ${lib.getExe' pkgs.hyprland "hyprctl"} dispatch dpms on
+    ${lib.getExe' pkgs.hyprland "hyprctl"} "dispatch" "dpms on"
   '';
 
   suspend = pkgs.writeShellScript "suspend.sh" ''
