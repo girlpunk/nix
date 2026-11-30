@@ -20,7 +20,6 @@
     ./apps/openproject.nix
     ./apps/outline.nix
     ./apps/paperless.nix
-    ./apps/postgresql-backup.nix
     ./apps/tandoor.nix
 
     inputs.nixos-hardware.nixosModules.common-cpu-intel

@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{config, pkgs, ...}: {
   services = {
     postgresql = {
       enable = true;
@@ -18,6 +18,12 @@
         random_page_cost = 1.1;
         effective_io_concurrency = 256;
       };
+    };
+
+    postgresqlBackup = {
+      enable = true;
+      databases = config.services.postgresql.ensureDatabases;
+      pgdumpOptions = "-Fc  ";
     };
   };
 }
