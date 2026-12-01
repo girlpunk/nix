@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   imports = [
     ../../programs/activitywatch
-    ../../programs/android
+    #../../programs/android
     ../../programs/kubernetes-client
     ../../programs/opencode
     ../../programs/vscode
