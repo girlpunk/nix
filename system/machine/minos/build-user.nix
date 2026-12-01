@@ -10,8 +10,11 @@
       ];
     };
     isSystemUser = true;
-    homeMode = "555";
+    createHome = true;
+    home = "/var/lib/nixremote";
+    #homeMode = "555";
     shell = pkgs.bash;
+    #useDefaultShell = true;
   };
 
   users.groups.nixremote = {};

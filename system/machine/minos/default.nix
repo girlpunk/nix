@@ -53,19 +53,6 @@
         "192.168.42.254"
       ];
     };
-
-    nginx = {
-      enable = true;
-      virtualHosts."nix-cold-cache" = {
-        listen = [
-          {
-            port = 8000;
-            addr = "0.0.0.0";
-          }
-        ];
-        root = "/var/lib/nix-cold";
-      };
-    };
   };
 
   systemd.network = {
@@ -105,14 +92,27 @@
   # Binary cache for the NFS cold tier, served statically (see systemd units below).
   # Cold paths are signed during build with `secret-key-files` above, so consumers
   # that trust the minos public key can pull them straight from this cache.
-  fileSystems."nix-cold" = {
-    device = "192.168.42.4:/Storage/NixCold";
-    fsType = "nfs";
-    mountPoint = "/var/lib/nix-cold";
-    options = [
-      "_netdev"
-      "nofail"
-    ];
+  #fileSystems."nix-cold" = {
+  #  device = "192.168.42.4:/Storage/NixCold";
+  #  fsType = "nfs";
+  #  mountPoint = "/var/lib/nix-cold";
+  #  options = [
+  #    "_netdev"
+  #    "nofail"
+  #  ];
+  #};
+
+  services.nginx = {
+    enable = true;
+    virtualHosts."nix-cold-cache" = {
+      listen = [
+        {
+          port = 8000;
+          addr = "0.0.0.0";
+        }
+      ];
+      root = "/var/lib/nix-cold";
+    };
   };
 
   nix = {
@@ -153,7 +153,7 @@
       script = ''
         set -eu
         COLD=/var/lib/nix-cold
-        mountpoint -q "$COLD" || { echo "cold cache not mounted, skipping"; exit 0; }
+        #mountpoint -q "$COLD" || { echo "cold cache not mounted, skipping"; exit 0; }
         find /nix/store -maxdepth 1 -type d -mtime +14 \
           | grep -E '^/nix/store/[0-9a-z]{32}-' \
           | while IFS= read -r p; do
