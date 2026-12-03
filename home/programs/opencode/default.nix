@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  osConfig,
   ...
 }: let
   jsonFormat = pkgs.formats.json {};
@@ -72,6 +73,25 @@ in {
 
       lsp = true;
 
+      mcp = {
+        visualstudio = {
+          type = "remote";
+          url = "http://localhost:5050";
+          enabled = true;
+        };
+
+        codegraph = {
+          type = "local";
+          command = [
+            "codegraph"
+            "serve"
+            "--mcp"
+          ];
+          disabled = false;
+          codemode = false;
+        };
+      };
+
       compaction = {
         auto = true;
         reserved = 170000;
@@ -82,6 +102,8 @@ in {
           "*" = "ask";
           "awk *" = "allow";
           "diff *" = "allow";
+          "dotnet build *" = "allow";
+          "dotnet test *" = "allow";
           "echo *" = "allow";
           "file *" = "allow";
           "find *" = "allow";
@@ -94,8 +116,16 @@ in {
           "head *" = "allow";
           "jq *" = "allow";
           "ls *" = "allow";
+          "nix build *" = "allow";
+          "nix flake check" = "allow";
+          "nix log *" = "allow";
           "sed *" = "allow";
+          "sort *" = "allow";
+          "tail *" = "allow";
+          "uniq *" = "allow";
+          "wc *" = "allow";
           "which *" = "allow";
+
         };
       };
     };
@@ -146,11 +176,18 @@ in {
     };
   };
 
-  home.packages = with pkgs; [
-    bintools
-    xxd
-    pkgs.unstable.codegraph
-    pkgs.unstable.herdr
+  home.packages = lib.mkMerge [
+    (with pkgs; [
+      bintools
+      xxd
+      pkgs.unstable.codegraph
+      pkgs.unstable.herdr
+    ])
+    (lib.mkIf (
+      if osConfig != null
+      then osConfig.programs.dotnet.enable
+      else false
+    ) (with pkgs; [ csharp-ls roslyn-ls ]))
   ];
 
   xdg.configFile = {
