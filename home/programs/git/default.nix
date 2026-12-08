@@ -1,5 +1,5 @@
 { pkgs, lib, ...}: let
-  gitExtraConfig =
+  gitSettings =
     let
     mergiraf-attributes =
       pkgs.runCommandLocal "gitattributes" {nativeBuildInputs = [pkgs.mergiraf];}
@@ -59,7 +59,7 @@
       # Shared config
       enable = true;
       lfs.enable = true;
-      extraConfig = gitExtraConfig;
+      settings = gitSettings;
     }
     // (
       if !config.defaultGit.work
@@ -68,19 +68,19 @@
         
 
       userName = "Foxocube";
-        userEmail = "git@foxocube.xyz";
-        signing = {
-          key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
-          signByDefault = true;
-        };
-        package = pkgs.gitFull;
-        maintenance = {
-          enable = true;
-        };
-        difftastic.enable = true;
-        attributes = [
-          "* merge=mergiraf"
-        ];
+      userEmail = "git@foxocube.xyz";
+      signing = {
+        key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
+        signByDefault = true;
+      };
+      package = pkgs.gitFull;
+      maintenance = {
+        enable = true;
+      };
+      difftastic.enable = true;
+      attributes = [
+        "* merge=mergiraf"
+      ];
       }
       else {}
     );
@@ -96,6 +96,7 @@ in {
   config = {
     programs = {
       git = gitConfig;
+
       gh = {
         enable = true;
         gitCredentialHelper = {
@@ -103,7 +104,14 @@ in {
         };
         settings.git_protocol = "ssh";
       };
+
       mergiraf.enable = true;
+
+      difftastic.enable = {
+        enable = true;
+        git.enable = true;
+        git.diffToolMode = true;
+      };
     };
   };
 }
