@@ -1,6 +1,6 @@
 _: {
   services.wluma = {
-    enable = true;
+    #enable = true;
     settings = {
       als = {
         iio = {
