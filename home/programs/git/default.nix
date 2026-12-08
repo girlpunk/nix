@@ -67,6 +67,13 @@ gitConfig =
     then {
       # Home config
       
+      if !config.defaultGit.work
+      then {
+        # Home-specific config
+        commit.gpgsign = true;
+      }
+      else {}
+    );
 
     settings.user = {
       name = "Foxocube";
@@ -86,9 +93,52 @@ gitConfig =
       "* merge=mergiraf"
     ];
     }
+<<<<<<< HEAD
     else {}
   );
   in {
+||||||| parent of b3e4214 (Fix git signing)
+    // (
+      if !config.defaultGit.work
+      then {
+        # Home config
+        settings.user = {
+          name = "Foxocube";
+          email = "git@foxocube.xyz";
+        };
+
+        signing = {
+          key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
+          signByDefault = true;
+        };
+
+        maintenance.repositories = ["~/programs/*"];
+      }
+      else {}
+    );
+in {
+=======
+    // (
+      if !config.defaultGit.work
+      then {
+        # Home config
+        settings.user = {
+          name = "Foxocube";
+          email = "git@foxocube.xyz";
+        };
+
+        signing = {
+          format = "ssh";
+          key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
+          signByDefault = true;
+        };
+
+        maintenance.repositories = ["~/programs/*"];
+      }
+      else {}
+    );
+in {
+>>>>>>> b3e4214 (Fix git signing)
   options = {
     defaultGit = {
       work = lib.mkEnableOption "Work Git configuration";
