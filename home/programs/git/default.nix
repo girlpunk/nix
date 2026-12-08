@@ -1,16 +1,9 @@
 { pkgs, lib, ...}: let
-  gitSettings =
-    let
-    mergiraf-attributes =
-      pkgs.runCommandLocal "gitattributes" {nativeBuildInputs = [pkgs.mergiraf];}
-      ''
-        mergiraf languages --gitattributes >> $out
-      '';
-  in {
+gitSettings =
+  {
     branch.autoSetupRebase = "always";
     checkout.defaultRemote = "origin";
     color.ui = true;
-    commit.gpgsign = true;
 
     core = {
       askPass = ""; # needs to be empty to use terminal for ask pass
@@ -23,10 +16,6 @@
       "https://dev.azure.com" = {
         useHttpPath = true;
       };
-    };
-
-    gpg = {
-      format = "ssh";
     };
 
     init.defaultBranch = "main";
@@ -52,39 +41,54 @@
     };
 
     submodule.recurse = "true";
-  };
+  }
+  // (
+    if !config.defaultGit.work
+    then {
+      # Home-specific config
+      commit.gpgsign = true;
 
-  gitConfig =
-    {
-      # Shared config
-      enable = true;
-      lfs.enable = true;
-      settings = gitSettings;
+      gpg = {
+        format = "ssh";
+      };
     }
-    // (
-      if !config.defaultGit.work
-      then {
-        # Home config
-        
+    else {}
+  );
 
-      userName = "Foxocube";
-      userEmail = "git@foxocube.xyz";
-      signing = {
-        key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
-        signByDefault = true;
-      };
-      package = pkgs.gitFull;
-      maintenance = {
-        enable = true;
-      };
-      difftastic.enable = true;
-      attributes = [
-        "* merge=mergiraf"
-      ];
-      }
-      else {}
-    );
-in {
+gitConfig =
+  {
+    # Shared config
+    enable = true;
+    lfs.enable = true;
+    settings = gitSettings;
+  }
+  // (
+    if !config.defaultGit.work
+    then {
+      # Home config
+      
+
+    settings.user = {
+      name = "Foxocube";
+      email = "git@foxocube.xyz";
+    };
+
+    signing = {
+      key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
+      signByDefault = true;
+    };
+    package = pkgs.gitFull;
+    maintenance = {
+      enable = true;
+    };
+    difftastic.enable = true;
+    attributes = [
+      "* merge=mergiraf"
+    ];
+    }
+    else {}
+  );
+  in {
   options = {
     defaultGit = {
       work = lib.mkEnableOption "Work Git configuration";
@@ -107,7 +111,7 @@ in {
 
       mergiraf.enable = true;
 
-      difftastic.enable = {
+      difftastic = {
         enable = true;
         git.enable = true;
         git.diffToolMode = true;
@@ -115,3 +119,4 @@ in {
     };
   };
 }
+>>>>>>> b2fd11c (Upgrade git config for 25.11)
