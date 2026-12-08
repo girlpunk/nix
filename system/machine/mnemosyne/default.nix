@@ -39,8 +39,6 @@
     };
   };
 
-  services.qemuGuest.enable = true;
-
   networking = {
     hostName = "mnemosyne";
 
@@ -55,12 +53,16 @@
     firewall.allowedTCPPorts = [5432];
   };
 
-  services.resolved = {
-    enable = true;
-    settings.Resolve.FallbackDNS = [
-      "10.0.5.1"
-      "2001:678:b04:105::1"
-    ];
+  services = {
+    resolved = {
+      enable = true;
+      settings.Resolve.FallbackDNS = [
+        "10.0.5.1"
+        "2001:678:b04:105::1"
+      ];
+    };
+
+    qemuGuest.enable = true;
   };
 
   systemd.network = {
@@ -90,6 +92,9 @@
       ipv6AcceptRAConfig.UseDNS = true;
       domains = config.networking.search;
     };
+
+    #wait-online.extraArgs = ["--ipv4"];
+    wait-online.enable = false;
   };
 
   # This value determines the NixOS release from which the default
