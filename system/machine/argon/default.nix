@@ -46,13 +46,13 @@
   time.timeZone = "Europe/London";
 
   environment.systemPackages = with pkgs; [
-    #cinny-desktop
+    cinny-desktop
     cryptsetup
-    element-desktop
+    #element-desktop
     freecad
     kubectl
     usbutils
-    wine
+    #wine
     #wireshark
     yazi
 
