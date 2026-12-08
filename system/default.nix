@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{pkgs, lib, ...}: {
   imports = [
     ./modules/language.nix
     ./modules/user.nix
@@ -38,7 +38,7 @@
 
   # Virtualization settings
   virtualisation.docker = {
-    enable = true;
+    enable = lib.mkDefault true;
     autoPrune.enable = true;
   };
 
