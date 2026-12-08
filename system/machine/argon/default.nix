@@ -46,8 +46,8 @@
     cryptsetup
     kubectl
     usbutils
-    cinny-desktop
-    wireshark
+    cinny
+    #wireshark
     wine
 
     (pkgs.callPackage ../../programs/amazing-marvin {})
@@ -92,7 +92,7 @@
   };
 
   programs.wireshark = {
-    enable = true;
+    enable = false;
     usbmon.enable = true;
   };
 
