@@ -12,6 +12,9 @@
     ../../programs/sshd.nix
     #../../wm/hyprland.nix
     ../../programs/rider
+
+    flake-inputs.nixos-hardware.nixosModules.common-pc-ssd
+    flake-inputs.nixos-hardware.nixosModules.common-cpu-intel
   ];
 
   # Bootloader.

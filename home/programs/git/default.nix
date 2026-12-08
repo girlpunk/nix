@@ -1,39 +1,58 @@
-{
-  config,
-  lib,
-  ...
-}: let
+{ pkgs, lib, ...}: let
   gitExtraConfig =
-    {
-      # Shared config
-      init.defaultBranch = "main";
-      pull.rebase = false;
-      push.autoSetupRemote = true;
-      push.default = "tracking";
-      color.ui = true;
-      core.askPass = ""; # needs to be empty to use terminal for ask pass
-      pager.branch = false;
+    let
+    mergiraf-attributes =
+      pkgs.runCommandLocal "gitattributes" {nativeBuildInputs = [pkgs.mergiraf];}
+      ''
+        mergiraf languages --gitattributes >> $out
+      '';
+  in {
+    branch.autoSetupRebase = "always";
+    checkout.defaultRemote = "origin";
+    color.ui = true;
+    commit.gpgsign = true;
 
-      credential = {
-        helper = "store"; # want to make this more secure
+    core = {
+      askPass = ""; # needs to be empty to use terminal for ask pass
+      conflictStyle = "diff3";
+    };
 
-        "https://dev.azure.com" = {
-          useHttpPath = true;
-        };
+    credential = {
+      helper = "store"; # want to make this more secure
+
+      "https://dev.azure.com" = {
+        useHttpPath = true;
       };
-    }
-    // (
-      if !config.defaultGit.work
-      then {
-        # Home-specific config
-        gpg = {
-          format = "ssh";
-        };
+    };
 
-        commit.gpgsign = true;
-      }
-      else {}
-    );
+    gpg = {
+      format = "ssh";
+    };
+
+    init.defaultBranch = "main";
+
+    merge = {
+      conflictStyle = "diff3";
+      mergiraf = {
+        name = "mergiraf";
+        driver = "${lib.getExe pkgs.mergiraf} merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L";
+      };
+    };
+
+    pager.branch = false;
+
+    pull = {
+      rebase = true;
+      ff = "only";
+    };
+
+    push = {
+      autoSetupRemote = true;
+      default = "tracking";
+    };
+
+    submodule.recurse = "true";
+  };
 
   gitConfig =
     {
@@ -46,12 +65,22 @@
       if !config.defaultGit.work
       then {
         # Home config
-        userName = "Foxocube";
+        
+
+      userName = "Foxocube";
         userEmail = "git@foxocube.xyz";
         signing = {
           key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
           signByDefault = true;
         };
+        package = pkgs.gitFull;
+        maintenance = {
+          enable = true;
+        };
+        difftastic.enable = true;
+        attributes = [
+          "* merge=mergiraf"
+        ];
       }
       else {}
     );
@@ -74,6 +103,7 @@ in {
         };
         settings.git_protocol = "ssh";
       };
+      mergiraf.enable = true;
     };
   };
 }
