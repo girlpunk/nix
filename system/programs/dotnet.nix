@@ -5,9 +5,9 @@
 }: let
   dotnet = with pkgs.dotnetCorePackages;
     combinePackages [
+      dotnet_9.sdk
       dotnet_10.sdk
-      # pkgs.unstable.dotnetCorePackages.dotnet_10.sdk
-      # dotnet_11.sdk
+      dotnet_11.sdk
     ];
 in {
   options.programs.dotnet.enable = lib.mkEnableOption "If dotnet is to be enabled";
