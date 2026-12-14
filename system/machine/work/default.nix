@@ -32,6 +32,8 @@
   ];
 
   virtualisation.docker.daemon.settings.iptables = false;
+  virtualisation.docker.enable = false;
+  virtualisation.podman.enable = true;
 
   systemd.units."wsl-mnt-guard.service".enable = false;
   # = {
