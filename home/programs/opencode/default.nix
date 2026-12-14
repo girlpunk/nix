@@ -12,7 +12,7 @@
   # oh-my-openagent.jsonc model routing generated here.
   omo = {
     version = "4.19.4";
-    model = "litellm/qwen3.8-27b";
+    model = "litellm/qwen4-35b-a3b";
     agents = [
       "sisyphus"
       "hephaestus"
@@ -182,6 +182,7 @@ in {
       xxd
       pkgs.unstable.codegraph
       pkgs.unstable.herdr
+      basedpyright
     ])
     (lib.mkIf (
       if osConfig != null
@@ -279,7 +280,7 @@ in {
       compress = {
         permission = "allow";
         minContextLimit = 50000;
-        maxContextLimit = 100000;
+        maxContextLimit = 400000;
       };
     };
   };

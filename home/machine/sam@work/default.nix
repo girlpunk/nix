@@ -25,8 +25,8 @@
               baseURL = "http://192.168.105.1:4000/v1";
             };
             models = {
-              "qwen3.8-27b" = {
-                name = "qwen3.8-27b";
+              "qwen4-35b-a3b" = {
+                name = "Qwen4-35B-A3B";
                 options = {concurrency = 1;};
               };
               hermes-agent = {
