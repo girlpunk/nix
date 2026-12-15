@@ -8,7 +8,6 @@
   ];
 
   programs.opencode = {
-
     package = pkgs.unstable.opencode;
 
     settings = {

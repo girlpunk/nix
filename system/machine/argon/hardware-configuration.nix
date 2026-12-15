@@ -27,11 +27,7 @@
         "i915"
       ];
 
-      verbose = false;
-      systemd = {
-        enable = true;
-        tpm2.enable = true;
-      };
+      systemd.tpm2.enable = true;
 
       luks.devices = {
         cryptroot.device = "/dev/disk/by-uuid/57e38957-ca5a-45af-ad90-755bf814b0b7";

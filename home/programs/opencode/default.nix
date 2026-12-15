@@ -125,7 +125,6 @@ in {
           "uniq *" = "allow";
           "wc *" = "allow";
           "which *" = "allow";
-
         };
       };
     };
@@ -188,7 +187,7 @@ in {
       if osConfig != null
       then osConfig.programs.dotnet.enable
       else false
-    ) (with pkgs; [ csharp-ls roslyn-ls ]))
+    ) (with pkgs; [csharp-ls roslyn-ls]))
   ];
 
   xdg.configFile = {

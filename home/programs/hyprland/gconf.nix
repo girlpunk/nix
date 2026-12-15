@@ -1,8 +1,8 @@
-_: {
+{config, ...}: {
   ## Gnome themes
   gtk = {
     enable = true;
-    theme.name = "Adwaita-dark";
+    theme.name = "adwaita-dark";
     cursorTheme.name = "Adwaita";
     cursorTheme.size = 16;
     #iconTheme.name = "Breeze";
@@ -12,5 +12,16 @@ _: {
     };
   };
 
-  gtk.gtk4.theme = null;
+  gtk.gtk4.theme = config.gtk.theme;
+
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+    };
+  };
+
+  qt = {
+    enable = true;
+    style.name = "adwaita-dark";
+  };
 }

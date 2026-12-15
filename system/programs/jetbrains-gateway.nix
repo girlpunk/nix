@@ -1,5 +1,5 @@
 {pkgs, ...}: {
   environment.systemPackages = [
-    pkgs.jetbrains.gateway
+    pkgs.jetbrains-gateway
   ];
 }

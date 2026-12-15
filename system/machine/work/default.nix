@@ -31,9 +31,13 @@
     python3
   ];
 
-  virtualisation.docker.daemon.settings.iptables = false;
-  virtualisation.docker.enable = false;
-  virtualisation.podman.enable = true;
+  virtualisation = {
+    docker = {
+      daemon.settings.iptables = false;
+      enable = false;
+    };
+    podman.enable = true;
+  };
 
   systemd.units."wsl-mnt-guard.service".enable = false;
   # = {

@@ -26,12 +26,12 @@ _: {
     }
   ];
 
-  services = {
-    pipewire = {
-      enable = true;
+  services.pipewire = {
+    enable = true;
 
-      # Use wiremix to select this sink
-      configs."20-rtp-sink"."context.modules" = [{
+    # Use wiremix to select this sink
+    configs."20-rtp-sink"."context.modules" = [
+      {
         name = "libpipewire-module-rtp-sink";
         args = {
           "sess.name" = "RTP port=46000";
@@ -44,7 +44,7 @@ _: {
             "media.class" = "Audio/Sink";
           };
         };
-      }];
-    };
+      }
+    ];
   };
 }

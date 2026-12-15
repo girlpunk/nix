@@ -3,14 +3,14 @@
 
   inputs = {
     # Main repo for most packages
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # We want the newest version for some stuff, so that comes from here
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # WSL Compatibility
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/release-26.05";
+      url = "github:nix-community/NixOS-WSL/2611.7.3";
 
       inputs = {
         nixpkgs.follows = "nixpkgs";
@@ -19,7 +19,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
 
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -47,16 +47,6 @@
 
       inputs.systems.follows = "nix-systems";
     };
-
-    #hyprland = {
-    #  url = "github:hyprwm/Hyprland/v0.52.2";
-
-    #  inputs = {
-    #    nixpkgs.follows = "nixpkgs";
-    #    systems.follows = "nix-systems";
-    #    pre-commit-hooks.follows = "git-hooks";
-    #  };
-    #};
 
     _1password-shell-plugins = {
       url = "github:1Password/shell-plugins";
@@ -135,12 +125,15 @@
     # Common dependencies
     nix-systems.url = "github:nix-systems/default";
     flake-compat.url = "github:NixOS/flake-compat";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
     make-shell = {
       url = "github:nicknovitski/make-shell";
-      inputs = {
-        flake-compat.follows = "flake-compat";
-      };
+      inputs.flake-compat.follows = "flake-compat";
     };
   };
 
@@ -153,7 +146,6 @@
       "aarch64-linux"
       "x86_64-linux"
       "aarch64-darwin"
-      "x86_64-darwin"
     ];
 
     forAllSystems = nixpkgs.lib.genAttrs systems;

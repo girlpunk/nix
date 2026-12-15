@@ -16,10 +16,6 @@
       #withUWSM = true;
     };
 
-    regreet = {
-      enable = true;
-    };
-
     uwsm = {
       enable = false;
       waylandCompositors = {
@@ -48,5 +44,17 @@
     logo = "${pkgs.nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png";
   };
 
-  services.geoclue2.enable = true;
+  services = {
+    geoclue2.enable = true;
+
+    displayManager.regreet = {
+      enable = true;
+    };
+  };
+
+  qt = {
+    enable = true;
+    platformTheme = "gnome";
+    style = "adwaita-dark";
+  };
 }
