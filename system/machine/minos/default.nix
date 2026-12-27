@@ -13,6 +13,7 @@
     inputs.nixos-hardware.nixosModules.common-pc-ssd
 
     ../../modules/mounts.nix
+    ../../modules/sssd.nix
     #../../programs/android
     ../../programs/ollama.nix
     ../../programs/rider
