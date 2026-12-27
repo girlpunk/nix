@@ -58,6 +58,38 @@
         "type": "github"
       }
     },
+    "faedupes": {
+      "inputs": {
+        "flake-compat": [
+          "flake-compat"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks-nix": [
+          "git-hooks"
+        ],
+        "make-shell": [
+          "make-shell"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796203346,
+        "narHash": "sha256-BxKATxGRkPCfSXEPelZCDidVNinOkqprA1uVmwEIyag=",
+        "path": "/home/sam/programs/faedupes",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/sam/programs/faedupes",
+        "type": "path"
+      }
+    },
     "flake-compat": {
       "locked": {
         "lastModified": 1767039857,
@@ -376,6 +408,7 @@
       "inputs": {
         "_1password-shell-plugins": "_1password-shell-plugins",
         "disko": "disko",
+        "faedupes": "faedupes",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",

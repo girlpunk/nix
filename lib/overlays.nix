@@ -16,7 +16,10 @@
   overlays = f: p: {
     unstable = import inputs.nixpkgs-unstable {
       inherit (p) system;
-      config.allowUnfree = true;
+      config = {
+        allowUnfree = true;
+        permittedInsecurePackages = ["rider-2026.2.4"];
+      };
     };
 
     #obsidianPlugins = inputs.obsidian-extensions.legacyPackages.obsidianPlugins;
