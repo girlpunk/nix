@@ -84,7 +84,7 @@
 
         signing = {
           format = "ssh";
-          key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFygf49qzrMruoAeB/Y0RcpkTFGpTVpRr+bwRhDQIZzI";
+          key = "key::ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBJwaqSg/PLD3nAdAx4SFlNWdqHxVlqAIkV8YfKRWkZfI4shWI7PMg+1cwgWdI/+bZK2sYB9hsTeys4xtkuFtQF1qBGVXtgSphnP4x8NuQEP61FKsJZufnTXs6HI3VPjKg== sam@argon github 2027";
           signByDefault = true;
         };
 

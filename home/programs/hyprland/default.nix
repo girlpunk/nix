@@ -76,7 +76,7 @@
       };
     };
 
-    ssh-agent.enable = false;
+    #ssh-agent.enable = false;
 
     wob = {
       enable = true;
@@ -88,7 +88,7 @@
   };
 
   programs = {
-    ssh.settings."*".identityAgent = "~/.1password/agent.sock";
-    git.settings.gpg.ssh.program = lib.getExe' pkgs._1password-gui "op-ssh-sign";
+    #ssh.settings."*".identityAgent = "~/.1password/agent.sock";
+    #git.settings.gpg.ssh.program = lib.getExe' pkgs._1password-gui "op-ssh-sign";
   };
 }
