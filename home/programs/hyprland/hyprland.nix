@@ -541,40 +541,18 @@ in {
                 suppress_event = "maximize",
             })
 
-            hl.window_rule({
-                match = {
-                    class = "kitty",
-                },
-                workspace = "1",
-            })
+            hl.window_rule({ match = { class = "kitty"               }, workspace = "1" })
+            hl.window_rule({ match = { class = "firefox"             }, workspace = "2" })
+            hl.window_rule({ match = { title = "^(.*)(VSCodium)$"    }, workspace = "3" })
+            hl.window_rule({ match = { class = "code"                }, workspace = "3" })
+            hl.window_rule({ match = { class = "^jetbrains-.*$"      }, workspace = "3" })
+            hl.window_rule({ match = { class = "md.obsidian.Obsidian"}, workspace = "4" })
+            hl.window_rule({ match = { class = "cinny$",             }, workspace = "5" })
+            hl.window_rule({ match = { title = "^(.*)(Discord)$"     }, workspace = "5" })
+            hl.window_rule({ match = { title = "^Discord Updater$"   }, workspace = "5" })
+            hl.window_rule({ match = { title = "^(Element)(.*)$"     }, workspace = "5" })
 
-            hl.window_rule({
-                match = {
-                    class = "firefox",
-                },
-                workspace = "2",
-            })
-
-            hl.window_rule({
-                match = {
-                    title = "^(.*)(VSCodium)$",
-                },
-                workspace = "3",
-            })
-
-            hl.window_rule({
-                match = {
-                    class = "code",
-                },
-                workspace = "3",
-            })
-
-            hl.window_rule({
-                match = {
-                    class = "^jetbrains-.*$",
-                },
-                workspace = "3",
-            })
+            hl.window_rule({ match = { class = "^jetbrains-.*$", float = 1 }, no_initial_focus = true, workspace = "3" })
 
       hl.window_rule({
           match = {
@@ -625,44 +603,6 @@ in {
           },
           no_initial_focus = true
       })
-
-
-      hl.window_rule({
-          match = {
-              class = "^jetbrains-.*$",
-              float = 1,
-          },
-          no_initial_focus = true,
-          workspace = "3",
-      })
-
-            hl.window_rule({
-                match = {
-                    class = "cinny$",
-                },
-                workspace = "5",
-            })
-
-            hl.window_rule({
-                match = {
-                    title = "^(.*)(Discord)$",
-                },
-                workspace = "5",
-            })
-
-            hl.window_rule({
-                match = {
-                    title = "^Discord Updater$",
-                },
-                workspace = "5",
-            })
-
-            hl.window_rule({
-                match = {
-                    title = "^(Element)(.*)$",
-                },
-                workspace = "5",
-            })
 
             hl.config({
                 animations = {
